@@ -6,7 +6,7 @@
 /*   By: thi-ming <thi-ming@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/16 18:18:24 by thi-ming          #+#    #+#             */
-/*   Updated: 2026/11/03 19:46:59 by thi-ming         ###   ########.fr       */
+/*   Updated: 2026/11/30 19:42:52 by dverdini         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,6 +35,41 @@ typedef struct	s_color
 	double	g;
 	double	b;
 }	t_color;
+
+/*	---	add vec3 operations	---	*/
+# include <math.h>
+
+# define WIN_W 1280
+# define WIN_H 720
+# define EPSILON 1e-4
+
+typedef t_coordinate	t_vec3;
+
+typedef struct s_ray
+{
+	t_vec3	orig;
+	t_vec3	dir;
+}	t_ray;
+
+typedef struct s_hit
+{
+	double	t;
+	t_vec3	point;
+	t_vec3	normal;
+	t_color	col;
+}	t_hit;
+
+	/*vec3 operations, vec3_ops.c*/
+t_vec3	vec_new(double x, double y, double z);
+t_vec3	vec_add(t_vec3 v, t_vec3 w);
+t_vec3	vec_sub(t_vec3 v, t_vec3 w);
+t_vec3	vec_scale(t_vec3 c, double v);
+	/*vec3 math, vec3_match.c*/
+double	vec_dot(t_vec3 v, t_vec3 w);
+t_vec3	vec_cross(t_vec3 v, t_vec3 w);
+double	vec_len(t_vec3 v);
+t_vec3	vec_norm(t_vec3 v);
+
 
 typedef struct	s_ambient
 {
