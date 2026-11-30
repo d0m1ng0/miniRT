@@ -14,6 +14,9 @@
 
 int	main(int argc, char **argv)
 {
-	read_input(argc, argv);
+	(void)argc;
+	(void)argv;
+	lbx_diplay_img();
+	//read_input(argc, argv);
 	return (0);
 }
