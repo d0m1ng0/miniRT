@@ -6,7 +6,7 @@
 /*   By: dverdini <dverdini@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 19:14:47 by dverdini          #+#    #+#             */
-/*   Updated: 2026/11/30 20:49:08 by dverdini         ###   ########.fr       */
+/*   Updated: 2026/11/30 21:14:55 by dverdini         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,7 +21,7 @@ t_vec3	vec_cross(t_vec3 v, t_vec3 w)
 {
 	t_vec3	res;
 
-	res.x = v.y * w.x - v.x * w.y;
+	res.x = v.y * w.z - v.z * w.y;
 	res.y = v.z * w.x - v.x * w.z;
 	res.z = v.x * w.y - v.y * w.x;
 	return (res);
