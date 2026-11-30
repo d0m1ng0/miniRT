@@ -9,7 +9,7 @@ LIBFT_DIR	=	libft
 LIBFT_A		=	$(LIBFT_DIR)/libft.a
 INC		=	-I. -I$(LIBFT_DIR)
 
-SRC	=	$(wildcard *.c)
+SRC	=	$(wildcard src/*.c)
 
 OBJ	=	$(SRC:.c=.o)
 
@@ -20,7 +20,7 @@ $(LIBFT_A)	:
 	@make -C $(LIBFT_DIR)
 
 $(NAME)	: $(OBJ) $(LIBFT_A)
-	@$(CC) $(CFLAGS) $(OBJ) $(LIBFT_A) -o $(NAME)
+	@$(CC) $(CFLAGS) $(OBJ) $(LIBFT_A) -lm -o $(NAME)
 	@echo "miniRT compiled successfully!"
 
 %.o	: %.c miniRT.h
